@@ -1,0 +1,167 @@
+/* Style global */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9; /* Gris très clair */
+    color: #333; /* Noir doux */
+}
+
+/* Navbar */
+.navbar {
+    background-color: #000; /* Noir */
+    color: #fff; /* Blanc */
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFD700; /* Jaune taxi */
+    text-decoration: none;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links li {
+    margin: 0 15px;
+}
+
+.navbar .nav-links a {
+    color: #FFD700; /* Jaune taxi */
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 5px 10px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+    color: #000; /* Noir */
+    background-color: #FFD700; /* Jaune taxi */
+    border-radius: 5px;
+}
+
+/* Section principale */
+main {
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+    background-color: #fff; /* Blanc pur */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+main h1 {
+    font-size: 2.5rem;
+    color: #000; /* Noir */
+    margin-bottom: 20px;
+}
+
+main p {
+    font-size: 1.2rem;
+    color: #555; /* Gris foncé */
+    margin-bottom: 30px;
+}
+
+/* Tableau des tarifs */
+.tarif-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.tarif-table th, .tarif-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+.tarif-table th {
+    background-color: #FFD700; /* Jaune taxi */
+    color: #000; /* Noir */
+    text-transform: uppercase;
+}
+
+.tarif-table tr:nth-child(even) {
+    background-color: #f9f9f9; /* Gris clair */
+}
+
+.tarif-table tr:hover {
+    background-color: #f1f1f1; /* Gris un peu plus foncé */
+}
+
+/* Pied de page */
+footer {
+    background-color: #000; /* Noir */
+    color: #fff; /* Blanc */
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #FFD700; /* Jaune taxi */
+}
+
+/* Animations pour les boutons */
+button {
+    background-color: #000; /* Noir */
+    color: #FFD700; /* Jaune taxi */
+    border: 2px solid #FFD700;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+button:hover {
+    background-color: #FFD700; /* Jaune taxi */
+    color: #000; /* Noir */
+    transform: scale(1.1); /* Zoom léger */
+}
+
+/* Animations pour les liens */
+.nav-links a {
+    position: relative;
+    color: #FFD700;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 5px 10px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #FFD700;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+

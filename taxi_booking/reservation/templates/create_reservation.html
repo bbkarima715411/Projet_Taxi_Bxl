@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver un taxi | Taxi Booking</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2025">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+            color: #ffffff !important;
+        }
+        
+        .create-reservation-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+        }
+        
+        .create-reservation-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .create-reservation-header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .django-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .django-form p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .django-form label {
+            display: block;
+            color: #FFD700;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .django-form input, .django-form select, .django-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .django-form input:focus, .django-form select:focus, .django-form textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+        
+        .django-form button {
+            width: 100%;
+            background: #FFD700;
+            color: #000000;
+            border: 2px solid #FFD700;
+            padding: 1.2rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .django-form button:hover {
+            background: #DC143C;
+            border-color: #DC143C;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .create-reservation-container {
+                padding: 6rem 1rem 3rem;
+            }
+            
+            .django-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="{% url 'home' %}" class="logo">Taxi Booking</a>
+                <div class="menu-toggle">☰</div>
+                <ul class="nav-links">
+                    <li><a href="{% url 'home' %}">Accueil</a></li>
+                    <li><a href="{% url 'reservation' %}">Réserver</a></li>
+                    <li><a href="{% url 'about' %}">À propos</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li><a href="{% url 'tarifs' %}">Tarifs</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <main class="create-reservation-container">
+        <div class="create-reservation-header">
+            <h1>🚖 Nouvelle réservation</h1>
+        </div>
+        
+        <form method="post" class="django-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">🚖 Confirmer la réservation</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Taxi Booking - Tous droits réservés</p>
+    </footer>
+    
+    <script src="{% static 'js/menu.js' %}"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

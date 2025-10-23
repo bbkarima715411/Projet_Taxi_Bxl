@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxi Booking | Accueil</title>
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2025">
+    <style>
+        /* Force immediate styling - Couleurs Bruxelloises */
+        body { 
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+            font-family: 'Inter', sans-serif !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .navbar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            background: #000000 !important;
+            border-bottom: 3px solid #FFD700 !important;
+            z-index: 1000 !important;
+            padding: 1rem 2rem !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+        }
+        .hero {
+            padding-top: 8rem !important;
+            min-height: 100vh !important;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+        }
+        .logo {
+            color: #FFD700 !important;
+            font-weight: bold !important;
+        }
+        .nav-links a {
+            color: #FFD700 !important;
+            transition: color 0.2s ease !important;
+        }
+        .nav-links a:hover {
+            color: #DC143C !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="{% url 'home' %}" class="logo">Taxi Booking</a>
+                <div class="menu-toggle">☰</div> <!-- Bouton hamburger -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'home' %}">Accueil</a></li>
+                    <li><a href="{% url 'reservation' %}">Réserver</a></li>
+                    <li><a href="{% url 'about' %}">À propos</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li><a href="{% url 'tarifs' %}">Tarifs</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+    </header>
+    
+    <main>
+        <!-- Section Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Votre <span class="highlight">confort</span>, notre priorité</h1>
+                    <p>Découvrez un service de taxi premium avec des véhicules modernes et des chauffeurs professionnels. Réservation instantanée, trajets sécurisés.</p>
+                    <a href="{% url 'reservation' %}" class="cta-button">
+                        🚖 Réserver maintenant
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <img src="{% static 'images/taxiBXL.webp' %}" alt="Taxi Premium Bruxelles">
+                </div>
+            </div>
+        </section>
+
+        <!-- Galerie d'images -->
+        <section>
+            <div class="banner">
+                <div class="banner-container">
+                    <div class="slide"><img src="{% static 'images/icone2.jpg' %}" alt="Taxi 1"></div>
+                    <div class="slide"><img src="{% static 'images/icone2.jpg' %}" alt="Taxi 2"></div>
+                    <div class="slide"><img src="{% static 'images/icone2.jpg' %}" alt="Taxi 3"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Service Spécial -->
+        <section class="info">
+            <div class="info-content">
+                <h2>Service Premium</h2>
+                <p>Découvrez notre flotte de véhicules haut de gamme incluant des <strong>taxi vans pour 8 personnes</strong>. Service navette vers tous les aéroports de Belgique avec chauffeurs professionnels certifiés.</p>
+            </div>
+        </section>
+
+        <!-- Section Avis des Clients -->
+        <section class="avis-section">
+            <div class="avis-content">
+                <h2>Témoignages clients</h2>
+                <div class="avis-container">
+                    {% for avis in avis_list|slice:":3" %}
+                        <div class="avis-card">
+                            <p><strong>{{ avis.nom }}</strong> - ⭐ {{ avis.note }}/5</p>
+                            <p>{{ avis.commentaire }}</p>
+                            <small>Posté le {{ avis.date_creation|date:"d/m/Y" }}</small>
+                        </div>
+                    {% empty %}
+                        <div class="avis-card">
+                            <p><strong>Soyez le premier !</strong> - ⭐ 5/5</p>
+                            <p>Partagez votre expérience avec notre service de taxi premium</p>
+                            <small>En attente de votre avis</small>
+                        </div>
+                    {% endfor %}
+                </div>
+                <a href="{% url 'avis' %}" class="btn">✨ Laisser un avis</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Taxi Booking - Tous droits réservés.</p>
+    </footer>
+
+    <script src="{% static 'js/menu.js' %}"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+        
+</body>
+
+</html>
+
