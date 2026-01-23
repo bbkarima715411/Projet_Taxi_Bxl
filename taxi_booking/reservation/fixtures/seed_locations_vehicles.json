@@ -1,0 +1,593 @@
+[{
+        "model": "reservation.vehicletype",
+        "pk": 1,
+        "fields": {
+            "code": "taxi",
+            "label": "Taxi (Berline)",
+            "capacity": 4,
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.vehicletype",
+        "pk": 2,
+        "fields": {
+            "code": "van",
+            "label": "Van (8 places)",
+            "capacity": 8,
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.vehicletype",
+        "pk": 3,
+        "fields": {
+            "code": "premium",
+            "label": "Premium (Berline)",
+            "capacity": 4,
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 1,
+        "fields": {
+            "name": "Aéroport de Bruxelles (Zaventem)",
+            "city": "Bruxelles",
+            "country": "Belgique",
+            "iata_code": "BRU",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 2,
+        "fields": {
+            "name": "Aéroport de Charleroi Bruxelles-Sud",
+            "city": "Charleroi",
+            "country": "Belgique",
+            "iata_code": "CRL",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 3,
+        "fields": {
+            "name": "Aéroport de Liège",
+            "city": "Liège",
+            "country": "Belgique",
+            "iata_code": "LGG",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 4,
+        "fields": {
+            "name": "Aéroport d'Ostende-Bruges",
+            "city": "Ostende",
+            "country": "Belgique",
+            "iata_code": "OST",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 10,
+        "fields": {
+            "name": "Gare de Bruxelles-Midi",
+            "city": "Bruxelles",
+            "country": "Belgique",
+            "iata_code": "BRU-MIDI",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 11,
+        "fields": {
+            "name": "Gare de Bruxelles-Central",
+            "city": "Bruxelles",
+            "country": "Belgique",
+            "iata_code": "BRU-CENT",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 12,
+        "fields": {
+            "name": "Gare d'Anvers-Central",
+            "city": "Anvers",
+            "country": "Belgique",
+            "iata_code": "ANR-CENT",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 13,
+        "fields": {
+            "name": "Gare de Gand-Saint-Pierre",
+            "city": "Gand",
+            "country": "Belgique",
+            "iata_code": "GNT-STPI",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 14,
+        "fields": {
+            "name": "Gare de Liège-Guillemins",
+            "city": "Liège",
+            "country": "Belgique",
+            "iata_code": "LIE-GUIL",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 20,
+        "fields": {
+            "name": "Aéroport de Paris-Charles de Gaulle",
+            "city": "Paris",
+            "country": "France",
+            "iata_code": "CDG",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 21,
+        "fields": {
+            "name": "Aéroport de Paris-Orly",
+            "city": "Paris",
+            "country": "France",
+            "iata_code": "ORY",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 22,
+        "fields": {
+            "name": "Aéroport de Lyon-Saint Exupéry",
+            "city": "Lyon",
+            "country": "France",
+            "iata_code": "LYS",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 23,
+        "fields": {
+            "name": "Aéroport de Nice Côte d'Azur",
+            "city": "Nice",
+            "country": "France",
+            "iata_code": "NCE",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 24,
+        "fields": {
+            "name": "Aéroport de Toulouse-Blagnac",
+            "city": "Toulouse",
+            "country": "France",
+            "iata_code": "TLS",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 30,
+        "fields": {
+            "name": "Gare de Paris-Nord",
+            "city": "Paris",
+            "country": "France",
+            "iata_code": "PAR-NORD",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 31,
+        "fields": {
+            "name": "Gare de Lyon (Paris)",
+            "city": "Paris",
+            "country": "France",
+            "iata_code": "PAR-LYON",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 32,
+        "fields": {
+            "name": "Gare de Lyon Part-Dieu",
+            "city": "Lyon",
+            "country": "France",
+            "iata_code": "LYO-PDIE",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 33,
+        "fields": {
+            "name": "Gare de Marseille-Saint-Charles",
+            "city": "Marseille",
+            "country": "France",
+            "iata_code": "MRS-STC",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 34,
+        "fields": {
+            "name": "Gare de Lille-Flandres",
+            "city": "Lille",
+            "country": "France",
+            "iata_code": "LIL-FLAN",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 40,
+        "fields": {
+            "name": "Aéroport de Francfort",
+            "city": "Francfort",
+            "country": "Allemagne",
+            "iata_code": "FRA",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 41,
+        "fields": {
+            "name": "Aéroport de Munich",
+            "city": "Munich",
+            "country": "Allemagne",
+            "iata_code": "MUC",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 42,
+        "fields": {
+            "name": "Aéroport de Berlin-Brandenburg",
+            "city": "Berlin",
+            "country": "Allemagne",
+            "iata_code": "BER",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 43,
+        "fields": {
+            "name": "Aéroport de Düsseldorf",
+            "city": "Düsseldorf",
+            "country": "Allemagne",
+            "iata_code": "DUS",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 44,
+        "fields": {
+            "name": "Aéroport de Hambourg",
+            "city": "Hambourg",
+            "country": "Allemagne",
+            "iata_code": "HAM",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 50,
+        "fields": {
+            "name": "Gare centrale de Berlin (Hbf)",
+            "city": "Berlin",
+            "country": "Allemagne",
+            "iata_code": "BER-HBF",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 51,
+        "fields": {
+            "name": "Gare centrale de Francfort (Hbf)",
+            "city": "Francfort",
+            "country": "Allemagne",
+            "iata_code": "FRA-HBF",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 52,
+        "fields": {
+            "name": "Gare centrale de Munich (Hbf)",
+            "city": "Munich",
+            "country": "Allemagne",
+            "iata_code": "MUC-HBF",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 53,
+        "fields": {
+            "name": "Gare centrale de Hambourg (Hbf)",
+            "city": "Hambourg",
+            "country": "Allemagne",
+            "iata_code": "HAM-HBF",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 54,
+        "fields": {
+            "name": "Gare centrale de Cologne (Hbf)",
+            "city": "Cologne",
+            "country": "Allemagne",
+            "iata_code": "CGN-HBF",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 60,
+        "fields": {
+            "name": "Aéroport d'Amsterdam-Schiphol",
+            "city": "Amsterdam",
+            "country": "Pays-Bas",
+            "iata_code": "AMS",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 61,
+        "fields": {
+            "name": "Aéroport d'Eindhoven",
+            "city": "Eindhoven",
+            "country": "Pays-Bas",
+            "iata_code": "EIN",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 62,
+        "fields": {
+            "name": "Aéroport de Rotterdam-La Haye",
+            "city": "Rotterdam",
+            "country": "Pays-Bas",
+            "iata_code": "RTM",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 70,
+        "fields": {
+            "name": "Gare d'Amsterdam-Centraal",
+            "city": "Amsterdam",
+            "country": "Pays-Bas",
+            "iata_code": "AMS-CENT",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 71,
+        "fields": {
+            "name": "Gare centrale de Rotterdam",
+            "city": "Rotterdam",
+            "country": "Pays-Bas",
+            "iata_code": "RTD-CENT",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 72,
+        "fields": {
+            "name": "Gare centrale d'Utrecht",
+            "city": "Utrecht",
+            "country": "Pays-Bas",
+            "iata_code": "UTR-CENT",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 73,
+        "fields": {
+            "name": "Gare centrale d'Eindhoven",
+            "city": "Eindhoven",
+            "country": "Pays-Bas",
+            "iata_code": "EIN-CENT",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 80,
+        "fields": {
+            "name": "Aéroport de Londres-Heathrow",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LHR",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 81,
+        "fields": {
+            "name": "Aéroport de Londres-Gatwick",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LGW",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 82,
+        "fields": {
+            "name": "Aéroport de Londres-Stansted",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "STN",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 83,
+        "fields": {
+            "name": "Aéroport de Londres-Luton",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LTN",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 84,
+        "fields": {
+            "name": "Aéroport de Londres-City",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LCY",
+            "location_type": "airport",
+            "is_active": true
+        }
+    },
+
+    {
+        "model": "reservation.location",
+        "pk": 90,
+        "fields": {
+            "name": "Gare de London King's Cross",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LON-KING",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 91,
+        "fields": {
+            "name": "Gare de London St Pancras",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LON-STPA",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 92,
+        "fields": {
+            "name": "Gare de London Euston",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LON-EUST",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 93,
+        "fields": {
+            "name": "Gare de London Paddington",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LON-PADD",
+            "location_type": "station",
+            "is_active": true
+        }
+    },
+    {
+        "model": "reservation.location",
+        "pk": 94,
+        "fields": {
+            "name": "Gare de London Waterloo",
+            "city": "Londres",
+            "country": "Royaume-Uni",
+            "iata_code": "LON-WATR",
+            "location_type": "station",
+            "is_active": true
+        }
+    }
+]

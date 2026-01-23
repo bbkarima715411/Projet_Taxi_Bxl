@@ -1,322 +1,251 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    {% load static %}
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarifs | Taxi Booking</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2025">
-    <style>
-        body {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
-            color: #ffffff !important;
-        }
-        
-        .tarifs-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 8rem 2rem 4rem;
-            min-height: 100vh;
-        }
-        
-        .tarifs-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-        
-        .tarifs-header h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            color: #FFD700;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        
-        .tarifs-header p {
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-        
-        .pricing-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            border-radius: 15px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .pricing-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.3);
-        }
-        
-        .pricing-card.featured {
-            border: 2px solid #FFD700;
-            transform: scale(1.05);
-        }
-        
-        .pricing-card.featured::before {
-            content: "⭐ POPULAIRE";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: #FFD700;
-            color: #000;
-            padding: 0.5rem;
-            font-weight: 600;
-            font-size: 0.8rem;
-        }
-        
-        .pricing-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .pricing-card h3 {
-            color: #FFD700;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-        
-        .pricing-card .price {
-            font-size: 2.5rem;
-            color: #ffffff;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        
-        .pricing-card .price-unit {
-            font-size: 1rem;
-            color: rgba(255, 255, 255, 0.7);
-            font-weight: 400;
-        }
-        
-        .pricing-card .description {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.5;
-            margin-bottom: 2rem;
-        }
-        
-        .features-list {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 2rem;
-        }
-        
-        .features-list li {
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-        
-        .features-list li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #FFD700;
-            font-weight: bold;
-        }
-        
-        .pricing-btn {
-            background: #FFD700;
-            color: #000000;
-            border: 2px solid #FFD700;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        
-        .pricing-btn:hover {
-            background: #DC143C;
-            border-color: #DC143C;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
-        }
-        
-        .additional-info {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            border-radius: 15px;
-            padding: 2.5rem;
-            margin-top: 3rem;
-        }
-        
-        .additional-info h2 {
-            color: #FFD700;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            text-align: center;
-        }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .info-item {
-            text-align: center;
-            padding: 1.5rem;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
-        
-        .info-item h3 {
-            color: #FFD700;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-        
-        .info-item p {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.5;
-        }
-        
-        @media (max-width: 768px) {
-            .tarifs-container {
-                padding: 6rem 1rem 3rem;
-            }
-            
-            .pricing-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .pricing-card {
-                padding: 1.5rem;
-            }
-            
-            .pricing-card.featured {
-                transform: none;
-            }
-            
-            .additional-info {
-                padding: 1.5rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <nav class="navbar">
-            <div class="container">
-                <a href="{% url 'home' %}" class="logo">Taxi Booking</a>
-                <div class="menu-toggle">☰</div>
-                <ul class="nav-links">
-                    <li><a href="{% url 'home' %}">Accueil</a></li>
-                    <li><a href="{% url 'reservation' %}">Réserver</a></li>
-                    <li><a href="{% url 'about' %}">À propos</a></li>
-                    <li><a href="{% url 'contact' %}">Contact</a></li>
-                    <li><a href="{% url 'tarifs' %}">Tarifs</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+{% extends 'base.html' %}
+{% load static %}
 
-    <main class="tarifs-container">
-        <div class="tarifs-header">
-            <h1>💰 Nos Tarifs</h1>
-            <p>Découvrez nos tarifs transparents et compétitifs pour tous vos déplacements</p>
+{% block title %}Tarifs | Taxi Booking{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-6 fw-bold app-title mb-2">💰 Nos Tarifs</h1>
+    <p class="app-text-muted mb-0">Navettes aéroport & gare en Europe. Prix fixes quand disponibles, sinon devis rapide.</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-12 col-lg-4">
+        <div class="app-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h5 app-title mb-0">🚗 Berline</h2>
+                <span class="badge text-bg-dark" style="border: 1px solid rgba(255,215,0,0.25);">Standard</span>
+            </div>
+            <p class="app-text-muted mb-3">Idéal pour les transferts individuels ou en duo, confort premium.</p>
+            <ul class="app-text-muted mb-0">
+                <li>Confort & discrétion</li>
+                <li>Chauffeurs professionnels</li>
+                <li>Ponctualité garantie</li>
+            </ul>
         </div>
-        
-        <div class="pricing-grid">
-            <div class="pricing-card">
-                <div class="pricing-icon">🚗</div>
-                <h3>Trajet Urbain</h3>
-                <div class="price">12€ <span class="price-unit">à partir de</span></div>
-                <p class="description">Parfait pour vos déplacements dans Bruxelles intra-muros</p>
-                <ul class="features-list">
-                    <li>Véhicule confortable</li>
-                    <li>Chauffeur professionnel</li>
-                    <li>Prise en charge rapide</li>
-                    <li>Paiement carte accepté</li>
-                </ul>
-                <a href="{% url 'reservation' %}" class="pricing-btn">Réserver maintenant</a>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="app-card p-4 h-100" style="border-width:2px;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h5 app-title mb-0">🚐 Van</h2>
+                <span class="badge" style="background: var(--app-yellow); color:#000;">Populaire</span>
             </div>
-            
-            <div class="pricing-card featured">
-                <div class="pricing-icon">✈️</div>
-                <h3>Aéroport Zaventem</h3>
-                <div class="price">35€ <span class="price-unit">prix fixe</span></div>
-                <p class="description">Transfert direct vers/depuis l'aéroport de Bruxelles-National</p>
-                <ul class="features-list">
-                    <li>Prix fixe garanti</li>
-                    <li>Suivi des vols</li>
-                    <li>Aide avec les bagages</li>
-                    <li>Véhicule spacieux</li>
-                    <li>Service 24h/24</li>
-                </ul>
-                <a href="{% url 'reservation' %}" class="pricing-btn">Réserver maintenant</a>
-            </div>
-            
-            <div class="pricing-card">
-                <div class="pricing-icon">🚐</div>
-                <h3>Van Groupe</h3>
-                <div class="price">45€ <span class="price-unit">jusqu'à 8 pers.</span></div>
-                <p class="description">Idéal pour les groupes et les familles nombreuses</p>
-                <ul class="features-list">
-                    <li>Capacité 8 personnes</li>
-                    <li>Espace bagages</li>
-                    <li>Climatisation</li>
-                    <li>Trajets longue distance</li>
-                </ul>
-                <a href="{% url 'reservation' %}" class="pricing-btn">Réserver maintenant</a>
-            </div>
+            <p class="app-text-muted mb-3">Parfait pour les groupes, familles et bagages volumineux.</p>
+            <ul class="app-text-muted mb-0">
+                <li>Jusqu’à 8 passagers</li>
+                <li>Grand coffre</li>
+                <li>Trajets longue distance</li>
+            </ul>
         </div>
-        
-        <div class="additional-info">
-            <h2>ℹ️ Informations Complémentaires</h2>
-            <div class="info-grid">
-                <div class="info-item">
-                    <h3>⏰ Temps d'attente</h3>
-                    <p>0,50€ par minute après les 5 premières minutes gratuites</p>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="app-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h5 app-title mb-0">⭐ Business</h2>
+                <span class="badge text-bg-dark" style="border: 1px solid rgba(255,215,0,0.25);">Premium</span>
+            </div>
+            <p class="app-text-muted mb-3">Service haut de gamme pour rendez-vous, hôtels et VIP.</p>
+            <ul class="app-text-muted mb-0">
+                <li>Accueil personnalisé</li>
+                <li>Confort supérieur</li>
+                <li>Service sur mesure</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <div class="app-card p-4">
+            <h2 class="h4 app-title mb-1">🔎 Calculer un tarif</h2>
+            <p class="app-text-muted mb-4">Choisis tes lieux (aéroport/gare), ton véhicule et le type de trajet.</p>
+
+            <form id="tarifs-form" method="get" action="{% url 'tarifs' %}">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Départ</label>
+                        <select class="form-select" name="depart" required>
+                            <option value="" {% if not selected_origin_id %}selected{% endif %}>Choisir un lieu</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc.id }}" {% if selected_origin_id == loc.id|stringformat:"s" %}selected{% endif %}>{{ loc.iata_code }} - {{ loc.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Arrivée</label>
+                        <select class="form-select" name="arrivee" required>
+                            <option value="" {% if not selected_destination_id %}selected{% endif %}>Choisir un lieu</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc.id }}" {% if selected_destination_id == loc.id|stringformat:"s" %}selected{% endif %}>{{ loc.iata_code }} - {{ loc.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    {% if trip_type == 'round_trip' %}
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Départ (2e trajet)</label>
+                        <select class="form-select" name="depart_retour" required>
+                            <option value="" {% if not selected_return_origin_id %}selected{% endif %}>Choisir un lieu</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc.id }}" {% if selected_return_origin_id == loc.id|stringformat:"s" %}selected{% endif %}>{{ loc.iata_code }} - {{ loc.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Arrivée (2e trajet)</label>
+                        <select class="form-select" name="arrivee_retour" required>
+                            <option value="" {% if not selected_return_destination_id %}selected{% endif %}>Choisir un lieu</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc.id }}" {% if selected_return_destination_id == loc.id|stringformat:"s" %}selected{% endif %}>{{ loc.iata_code }} - {{ loc.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Véhicule</label>
+                        <select class="form-select" name="vehicule" required>
+                            <option value="" {% if not selected_vehicle_type_id %}selected{% endif %}>Choisir</option>
+                            {% for v in vehicle_types %}
+                            <option value="{{ v.id }}" {% if selected_vehicle_type_id == v.id|stringformat:"s" %}selected{% endif %}>{{ v.label }} ({{ v.capacity }} places)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Type de trajet</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" id="type_trajet_one_way" type="radio" name="type_trajet" value="one_way" {% if trip_type == 'one_way' %}checked{% endif %}>
+                                <label class="form-check-label" for="type_trajet_one_way">Aller</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" id="type_trajet_round_trip" type="radio" name="type_trajet" value="round_trip" {% if trip_type == 'round_trip' %}checked{% endif %}>
+                                <label class="form-check-label" for="type_trajet_round_trip">Aller-retour (2 trajets)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-app btn-lg w-100">Afficher le tarif</button>
+                    </div>
                 </div>
-                
-                <div class="info-item">
-                    <h3>🌙 Tarif de nuit</h3>
-                    <p>Supplément de 20% entre 22h et 6h du matin</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        {% if fare %}
+        <div class="app-card p-4">
+            <h2 class="h4 app-title mb-3">✅ Tarif trouvé</h2>
+            <div class="d-flex align-items-baseline justify-content-between mb-3">
+                <span class="app-text-muted">Prix fixe</span>
+                <span class="h3 mb-0 text-white">{{ fare.price }} {{ fare.currency }}</span>
+            </div>
+            <a href="{% url 'create_reservation' %}" class="btn btn-app w-100">Réserver maintenant</a>
+        </div>
+        {% elif fare_outbound or fare_return %}
+        <div class="app-card p-4">
+            <h2 class="h4 app-title mb-3">✅ Détail (2 trajets)</h2>
+
+            <div class="mb-2 d-flex align-items-baseline justify-content-between">
+                <span class="app-text-muted">1er trajet</span>
+                <span class="text-white fw-bold">{% if fare_outbound %}{{ fare_outbound.price }} {{ fare_outbound.currency }}{% else %}Sur demande{% endif %}</span>
+            </div>
+            <div class="mb-2 d-flex align-items-baseline justify-content-between">
+                <span class="app-text-muted">2e trajet</span>
+                <span class="text-white fw-bold">{% if fare_return %}{{ fare_return.price }} {{ fare_return.currency }}{% else %}Sur demande{% endif %}</span>
+            </div>
+            <hr style="border-color: rgba(255,215,0,0.18);">
+            <div class="mb-3 d-flex align-items-baseline justify-content-between">
+                <span class="app-text-muted">Total</span>
+                <span class="h4 mb-0 text-white">{% if total_price %}{{ total_price }} EUR{% else %}Sur demande{% endif %}</span>
+            </div>
+            <a href="{% url 'create_reservation' %}" class="btn btn-app w-100">Réserver maintenant</a>
+        </div>
+        {% elif fare_not_found %}
+        <div class="app-card p-4">
+            <h2 class="h4 app-title mb-2">📩 Tarif sur demande</h2>
+            <p class="app-text-muted mb-3">Ce trajet n’a pas encore de prix fixe encodé. Contacte-nous pour un devis rapide.</p>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light w-100">Demander un devis</a>
+        </div>
+        {% else %}
+        <div class="app-card p-4">
+            <h2 class="h4 app-title mb-2">ℹ️ Comment ça marche ?</h2>
+            <p class="app-text-muted mb-0">Sélectionne tes lieux et ton véhicule pour afficher un prix fixe (si disponible) ou demander un devis.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-12">
+        <div class="app-card p-4">
+            <h2 class="h4 app-title mb-3">ℹ️ Informations complémentaires</h2>
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="app-card p-3" style="background: rgba(255,255,255,0.03);">
+                        <div class="app-title fw-bold mb-1">⏰ Temps d'attente</div>
+                        <div class="app-text-muted">0,50€ par minute après 5 minutes gratuites</div>
+                    </div>
                 </div>
-                
-                <div class="info-item">
-                    <h3>📅 Réservation à l'avance</h3>
-                    <p>Gratuite jusqu'à 24h à l'avance, puis 2€ de frais</p>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="app-card p-3" style="background: rgba(255,255,255,0.03);">
+                        <div class="app-title fw-bold mb-1">🌙 Tarif de nuit</div>
+                        <div class="app-text-muted">Supplément 20% entre 22h et 6h</div>
+                    </div>
                 </div>
-                
-                <div class="info-item">
-                    <h3>💳 Modes de paiement</h3>
-                    <p>Espèces, cartes bancaires, virements et paiements mobiles acceptés</p>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="app-card p-3" style="background: rgba(255,255,255,0.03);">
+                        <div class="app-title fw-bold mb-1">📅 Réservation</div>
+                        <div class="app-text-muted">Gratuite jusqu’à 24h à l’avance</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="app-card p-3" style="background: rgba(255,255,255,0.03);">
+                        <div class="app-title fw-bold mb-1">💳 Paiements</div>
+                        <div class="app-text-muted">Espèces, carte, virement, mobile</div>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
+</div>
+{% endblock %}
 
-    <footer>
-        <p>&copy; 2025 Taxi Booking - Tous droits réservés</p>
-    </footer>
-    
-    <script src="{% static 'js/menu.js' %}"></script>
-    <script src="{% static 'js/navbar.js' %}"></script>
-</body>
-</html>
+{% block extra_js %}
+<script>
+    (function() {
+        const form = document.getElementById('tarifs-form');
+        if (!form) return;
 
+        function canSubmit() {
+            const depart = form.querySelector('select[name="depart"]');
+            const arrivee = form.querySelector('select[name="arrivee"]');
+            const vehicule = form.querySelector('select[name="vehicule"]');
+            const tripType = form.querySelector('input[name="type_trajet"]:checked');
+
+            if (tripType && tripType.value === 'round_trip') {
+                const departRetour = form.querySelector('select[name="depart_retour"]');
+                const arriveeRetour = form.querySelector('select[name="arrivee_retour"]');
+                return Boolean(
+                    depart && depart.value && arrivee && arrivee.value &&
+                    departRetour && departRetour.value && arriveeRetour && arriveeRetour.value &&
+                    vehicule && vehicule.value
+                );
+            }
+
+            return Boolean(depart && depart.value && arrivee && arrivee.value && vehicule && vehicule.value);
+        }
+
+        const tripTypeRadios = form.querySelectorAll('input[name="type_trajet"]');
+        tripTypeRadios.forEach((r) => {
+            r.addEventListener('change', () => {
+                if (canSubmit()) {
+                    form.submit();
+                }
+            });
+        });
+    })();
+</script>
+{% endblock %}

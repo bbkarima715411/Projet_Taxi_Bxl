@@ -1,53 +1,44 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    {% load static %}
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mes Réservations</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/global.css' %}">
-    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
-</head>
-<body>
-    <header>
-        <nav class="navbar">
-            <a href="{% url 'home' %}" class="logo">Taxi Booking</a>
-            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-            <ul class="nav-links">
-                <li><a href="{% url 'home' %}">Accueil</a></li>
-                <li><a href="{% url 'reservation' %}">Réserver</a></li>
-                <li><a href="{% url 'about' %}">À propos</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-                <li><a href="{% url 'tarifs' %}">Tarifs</a></li>
-            </ul>
-        </nav>
-    </header>
-    
-    <h1>Mes Réservations</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Trajet</th>
-                <th>Date de départ</th>
-                <th>Statut</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for reservation in reservations %}
-                <tr>
-                    <td>{{ reservation.trajet }}</td>
-                    <td>{{ reservation.date_depart|date:"d/m/Y H:i" }}</td>
-                    <td>{{ reservation.get_statut_display }}</td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="3">Aucune réservation trouvée.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <script src="{% static 'js/menu.js' %}"></script>
-</body>
+{% extends 'base.html' %}
 
-</html>
+{% block title %}Mes Réservations | Taxi Booking{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="d-flex justify-content-between align-items-end gap-3 mb-3">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Mes Réservations</h1>
+            <p class="text-white-50 mb-0">Historique de vos demandes</p>
+        </div>
+        <a class="btn btn-outline-warning" href="{% url 'create_reservation' %}">Nouvelle réservation</a>
+    </div>
+
+    <div class="card bg-dark border border-warning-subtle shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Trajet</th>
+                            <th scope="col">Date de départ</th>
+                            <th scope="col">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reservation in reservations %}
+                        <tr>
+                            <td>{{ reservation.trajet }}</td>
+                            <td>{{ reservation.date_depart|date:"d/m/Y H:i" }}</td>
+                            <td>{{ reservation.get_statut_display }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-white-50 py-4">Aucune réservation trouvée.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
